@@ -1,0 +1,61 @@
+{
+  "name": "webhook_sign",
+  "doc": "Webhook-Signature = \"sha256=\" + hex(HMAC-SHA256(secret, timestamp + \".\" + body)); secret and body are UTF-8, timestamp is decimal unix seconds.",
+  "cases": [
+    {
+      "name": "empty body",
+      "input": {
+        "body": "",
+        "secret": "0123456789abcdef0123456789abcdef",
+        "timestamp": 1731542400
+      },
+      "output": {
+        "signature": "sha256=05a08950431fc1b5caf2615c2fdee50428073dc9a661250678b255550e3ec597"
+      }
+    },
+    {
+      "name": "json",
+      "input": {
+        "body": "{\"event_id\":\"e42\",\"type\":\"event\",\"at\":1731542400123,\"cluster_id\":\"00112233445566778899aabbccddeeff\",\"data\":{\"kind\":\"cert_failed\"}}",
+        "secret": "whsec-test-secret-0001",
+        "timestamp": 1731542400
+      },
+      "output": {
+        "signature": "sha256=6f27991fa125abebd4d6856fed6996c7984f22cb7327f73dbab16b22f0469c7a"
+      }
+    },
+    {
+      "name": "utf-8",
+      "input": {
+        "body": "{\"name\":\"节点一\"}",
+        "secret": "密钥-0123456789abcdef",
+        "timestamp": 1700000000
+      },
+      "output": {
+        "signature": "sha256=b4706d46250627c28bab8416998e1d85e3f843e61f8b2747a681b56208f2073e"
+      }
+    },
+    {
+      "name": "newline",
+      "input": {
+        "body": "{\"a\":1}\n{\"b\":2}\n",
+        "secret": "0123456789abcdef0123456789abcdef",
+        "timestamp": 1731542401
+      },
+      "output": {
+        "signature": "sha256=1aec6ff1fd2afbc57f474e58d39f83df56559b8e70d6d1ebf488d1b97b14ec8f"
+      }
+    },
+    {
+      "name": "retry: new timestamp, same body",
+      "input": {
+        "body": "{\"event_id\":\"e42\",\"type\":\"event\",\"at\":1731542400123,\"cluster_id\":\"00112233445566778899aabbccddeeff\",\"data\":{\"kind\":\"cert_failed\"}}",
+        "secret": "whsec-test-secret-0001",
+        "timestamp": 1731542405
+      },
+      "output": {
+        "signature": "sha256=09757d4223977e1c64caf5483310cab03b2202a7a54eac5e654495f0d5c53d0d"
+      }
+    }
+  ]
+}
