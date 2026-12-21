@@ -41,8 +41,8 @@ func (h Headers) WithDefaults() Headers {
 	return h
 }
 
-// Client posts to one destination. Configure it before use and keep the
-// secret and configuration immutable. The caller owns the transport.
+// Client posts to one absolute HTTP or HTTPS destination. Configure it before
+// use and keep the secret and configuration immutable. The caller owns the transport.
 type Client struct {
 	URL       string
 	Transport http.RoundTripper // Missing transport yields Malformed for HTTP.
@@ -82,7 +82,7 @@ func (c *Client) post(ctx context.Context, event Event, n int) Result {
 		GotConn: func(httptrace.GotConnInfo) { connected.Store(true) },
 	})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.URL, bytes.NewReader(event.Body))
-	if err != nil {
+	if err != nil || (req.URL.Scheme != "http" && req.URL.Scheme != "https") || req.URL.Host == "" {
 		return Result{Reason: Malformed}
 	}
 	c.setHeaders(req.Header, event, n)

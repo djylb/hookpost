@@ -43,7 +43,9 @@ Reuse the transport. Pass your own dialer to enforce outbound policy.
 On direct connections, `BindDialer` bounds dialing and the TLS handshake by
 the attempt and sets the TLS server name to the dialed host. Through an HTTP
 proxy, `http.Transport` performs the destination TLS handshake itself.
-`Client.Post` makes one attempt. An empty secret disables signing.
+`Client.Post` makes one attempt. The destination must be an absolute HTTP or
+HTTPS URL with a host; invalid destinations return permanent `Malformed`
+failures without invoking the transport. An empty secret disables signing.
 `Headers` overrides the default `Webhook-Id`, `Webhook-Type`, `Webhook-Attempt`,
 `Webhook-Timestamp`, `Webhook-Signature`, content type and user agent.
 Empty event IDs and types omit their respective headers.
