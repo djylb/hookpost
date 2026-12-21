@@ -8,8 +8,10 @@ import (
 )
 
 func TestReviewInvalidDestinationIsPermanent(t *testing.T) {
+	t.Parallel()
 	for _, target := range []string{"", "/events", "receiver.invalid/events", "https:///events", "ftp://receiver.invalid/events"} {
 		t.Run(target, func(t *testing.T) {
+			t.Parallel()
 			tr := &http.Transport{}
 			defer tr.CloseIdleConnections()
 			c := hookpost.Client{URL: target, Transport: tr}
