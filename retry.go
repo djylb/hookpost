@@ -39,9 +39,13 @@ type State string
 // Delivery states. Only GivenUp denotes a final failure.
 const (
 	Delivered State = "delivered"
-	GivenUp   State = "given_up"
-	Skipped   State = "skipped"
-	Stopped   State = "stopped"
+	// GivenUp follows a permanent failure or the last allowed attempt.
+	GivenUp State = "given_up"
+	// Skipped means Retry.Before refused an attempt. Outcome.Last keeps the
+	// failure of the attempt before it.
+	Skipped State = "skipped"
+	// Stopped means the context ended first.
+	Stopped State = "stopped"
 )
 
 // Outcome counts attempts actually made. Last is zero if none ran.

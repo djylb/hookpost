@@ -22,7 +22,8 @@ type Event struct {
 }
 
 // Headers configures field names and the values of Content-Type and User-Agent.
-// Each empty field selects its default independently.
+// Each empty field selects its default independently. The event ID, event type
+// and attempt number are not covered by the signature.
 type Headers struct {
 	EventID, EventType, Attempt, Timestamp, Signature string
 	ContentType, UserAgent                            string
@@ -44,6 +45,8 @@ func (h Headers) WithDefaults() Headers {
 // Client posts to one absolute HTTP or HTTPS destination. Configure it before
 // use and keep the secret and configuration immutable. The caller owns the transport.
 type Client struct {
+	// URL is the destination. A user name and password in it are sent as
+	// Basic authentication.
 	URL       string
 	Transport http.RoundTripper // Missing transport yields Malformed for HTTP.
 	Clock     timeshim.Clock    // Nil uses real time.

@@ -19,13 +19,17 @@ type Reason string
 
 // Failure reasons. Success has an empty reason.
 const (
-	Malformed      Reason = "malformed"
-	Rejected       Reason = "rejected"
+	// Malformed is an unusable destination URL or a missing transport.
+	Malformed Reason = "malformed"
+	// Rejected is a status that another attempt would not change, redirects
+	// included.
+	Rejected Reason = "rejected"
+	// Unavailable is status 408, 429 or 5xx.
 	Unavailable    Reason = "unavailable"
 	Canceled       Reason = "canceled"
 	TLSFailure     Reason = "tls_failure"
-	ConnectTimeout Reason = "connect_timeout"
-	Timeout        Reason = "timeout"
+	ConnectTimeout Reason = "connect_timeout" // no connection in time
+	Timeout        Reason = "timeout"         // connected, but no answer in time
 	DNSFailure     Reason = "dns_failure"
 	Refused        Reason = "refused"
 	Unreachable    Reason = "unreachable"

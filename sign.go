@@ -13,6 +13,7 @@ import (
 )
 
 // Sign authenticates decimal Unix seconds, a period and the exact body bytes.
+// The result is "sha256=" and the HMAC-SHA256 in lowercase hex.
 func Sign(secret []byte, ts int64, body []byte) string {
 	mac := hmac.New(sha256.New, secret)
 	_, _ = mac.Write([]byte(strconv.FormatInt(ts, 10)))

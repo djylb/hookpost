@@ -33,7 +33,9 @@ func DialContext(ctx context.Context) (context.Context, context.CancelFunc) {
 // transport. Both use dial, and cancellation also covers the TLS handshake.
 // Set ForceAttemptHTTP2 to enable automatic HTTP/2 negotiation with a custom
 // dialer. Each TLS connection uses a cloned config with ServerName set to
-// the dialed host, overriding any name in the shared config.
+// the dialed host, overriding any name in the shared config. With an HTTP
+// proxy, only the connection to the proxy goes through these functions: the
+// transport makes the TLS handshake with the destination itself.
 func BindDialer(tr *http.Transport, dial func(context.Context, string, string) (net.Conn, error)) {
 	tr.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
 		ctx, cancel := DialContext(ctx)
